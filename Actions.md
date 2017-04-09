@@ -1,5 +1,3 @@
-# Actions
-
 ## click
 
 Click html element.
