@@ -1,4 +1,4 @@
-## click
+## click[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/in)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/after)(timeout)]
 
 Click html element.
 
@@ -6,9 +6,6 @@ Click html element.
 var click = testRunner.actions.click;
 ```
 ### Example
-
-Element can be clicked like this
-
 ```typescript
 it('click test', () => {
     var html = app.runHtml('<some-html></some-html>');
@@ -19,23 +16,6 @@ it('click test', () => {
     
     html.verify(
         // assertions    
-    )
-});
-```
-
-or in async way. In that case we have to use `done` parameter to tell runner that still there are some async operations.
-
-```typescript
-it('async click test', done => {
-    var html = app.runHtml('<some-html></some-html>');
-    
-    html.perform(
-        click.in('.my-element').after(200)
-    );
-    
-    html.verify(
-        // assertions    
-        done
     )
 });
 ```
@@ -74,7 +54,7 @@ it('async click test with wait', done => {
 });
 ```
 
-## type(text)
+## type(text)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/in)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/after)(timeout)]
 
 Type some text into input field.
 
@@ -97,15 +77,7 @@ it('type test', () => {
     )
 });
 ```
-
-### Throws
-In case of css selector belongs to 
-* multiple elements
-* no element
-
-`type` method will throw Error
-
-## keypress(key)
+## keypress(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/in)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/after)(timeout)]
 
 Press key.
 
@@ -128,3 +100,107 @@ it('keypress test', () => {
     )
 });
 ```
+## keyup(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/in)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/after)(timeout)]
+
+Press key.
+
+```typescript
+var keyup = testRunner.actions.keyup;
+```
+
+### Example
+
+```typescript
+it('keypress test', () => {
+    var html = app.runHtml('<some-html></some-html>');
+    
+    html.perform(
+        keyup(13).in('.my-element')
+    );
+    
+    html.verify(
+        // assertions    
+    )
+});
+```
+## keydown(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/in)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/after)(timeout)]
+
+Press key.
+
+```typescript
+var keydown = testRunner.actions.keydown;
+```
+
+### Example
+
+```typescript
+it('keypress test', () => {
+    var html = app.runHtml('<some-html></some-html>');
+    
+    html.perform(
+        keydown(13).in('.my-element')
+    );
+    
+    html.verify(
+        // assertions    
+    )
+});
+```
+## mouseover(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/in)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/after)(timeout)]
+
+Put mouse over element.
+
+```typescript
+var mouseover = testRunner.actions.mouseover;
+```
+
+### Example
+
+```typescript
+it('keypress test', () => {
+    var html = app.runHtml('<some-html></some-html>');
+    
+    html.perform(
+        mouseover(13).in('.my-element')
+    );
+    
+    html.verify(
+        // assertions    
+    )
+});
+```
+### Throws
+In case of css selector belongs to 
+* multiple elements
+* no element
+
+`click` method will throw Error
+## mouseleave(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/in)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/after)(timeout)]
+
+Leave mouse from element.
+
+```typescript
+var mouseleave = testRunner.actions.mouseleave;
+```
+
+### Example
+
+```typescript
+it('keypress test', () => {
+    var html = app.runHtml('<some-html></some-html>');
+    
+    html.perform(
+        mouseleave(13).in('.my-element')
+    );
+    
+    html.verify(
+        // assertions    
+    )
+});
+```
+### Throws
+In case of css selector belongs to 
+* multiple elements
+* no element
+
+`click` method will throw Error
