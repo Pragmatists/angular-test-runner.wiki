@@ -78,9 +78,9 @@ Reset all created fakes.
 
 ### Example:
 ```typescript
-   const testRunner = require('angular-test-runner');
+const testRunner = require('angular-test-runner');
 
-   angular.module('async-server-app', [])
+angular.module('async-server-app', [])
     .component('greeting', {
         template: '<div class="greeting">{{ $ctrl.message }}</div>',
         controller: function ($http) {
@@ -90,7 +90,7 @@ Reset all created fakes.
         }
     });
 
-   it('resolves request after respond()', function () {
+it('resolves request after respond()', function () {
 
     const app = testRunner.app(['async-server-app']);
     server = app.server({respondImmediately: false});
