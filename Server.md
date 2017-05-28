@@ -2,7 +2,14 @@ In contrast to `stubbing` http requests using [$httpBackend](https://docs.angula
 
 ## Initialization
 
-### test.http([[config](http://sinonjs.org/releases/v1.17.7/fake-xhr-and-server/#fake-server)])
+### test.http([config])
+
+#### Config:
+`respondImmediately: boolean` - `false` enables [async mode](https://github.com/Pragmatists/angular-test-runner/wiki/Server#aysncMode); default : `true`
+
+`autoRespond: boolean` - `true` - respond immadietally, `false` - respond after; default : `true` 
+
+`respondAfter: number` - response will return after x miliseconds, it demands disabled autoRespond; default : `10`
 
 ```typescript
 var test = require('angular-test-runner');
