@@ -22,10 +22,48 @@ const server = test.http();
 
 ### Example
 ```typescript
-server.get('users/1', req => req.sendStatus(200));
-// or
 server.get('users/1', req => req.sendJson({id : 1, name : 'John'}));
 ```
+
+## put(url, handler)
+
+### Parameters
+| Argument      | Type               | Description  |
+| ------------- |:------------------:|:------------------------------------------------------------:|
+| url      | string, RegExp          | url or regexp to match http requests                      |
+| handler  | function([IHttpHandler](https://github.com/Pragmatists/angular-test-runner/wiki/server/_edit#ihttphandler))  |   function which will be call after matching http request |
+
+### Example
+```typescript
+server.put('users/1', req => req.sendJson({id : 1, name : 'John'}));
+```
+
+## post(url, handler)
+
+### Parameters
+| Argument      | Type               | Description  |
+| ------------- |:------------------:|:------------------------------------------------------------:|
+| url      | string, RegExp          | url or regexp to match http requests                      |
+| handler  | function([IHttpHandler](https://github.com/Pragmatists/angular-test-runner/wiki/server/_edit#ihttphandler))  |   function which will be call after matching http request |
+
+### Example
+```typescript
+server.post('users/1', req => req.sendJson({id : 1, name : 'John'}));
+```
+
+## delete(url, handler)
+
+### Parameters
+| Argument      | Type               | Description  |
+| ------------- |:------------------:|:------------------------------------------------------------:|
+| url      | string, RegExp          | url or regexp to match http requests                      |
+| handler  | function([IHttpHandler](https://github.com/Pragmatists/angular-test-runner/wiki/server/_edit#ihttphandler))  |   function which will be call after matching http request |
+
+### Example
+```typescript
+server.delete('users/1', req => req.sendJson({id : 1, name : 'John'}));
+```
+
 
 ## IHttpHandler
 Object which allows developer to getting data from request and returning specific response to http request.
