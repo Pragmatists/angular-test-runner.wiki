@@ -43,28 +43,30 @@ angular.module('async-server-app', [])
     .component('greeting', {
         template: '<div class="greeting">{{ $ctrl.message }}</div>',
         controller: function ($http) {
-            this.message = 'initial';
+            this.message = 'Waiting for server response!';
             $http.get('/greeting')
-                .then(res => this.message = res.data.message);
+                .then(res => this.message = 'Hello from server!');
         }
     });
 
-it('responds with specific code', function () {
+it('resolves request after respond()', function () {
 
-    // given:
-    const server = testRunner.http();
     const app = testRunner.app(['async-server-app']);
-    server.get('/greeting', function (res) {
-      res.sendStatus(418);
-    });
+    const server = testRunner.server({respondImmediately: false});
+    const html = app.runHtml('<greeting/>');
 
-    // when:
-    var html = app.runHtml('<greeting/>');
-
-    // then:
     html.verify(
-        expectElement('.greeting').toHaveText('418')
+        expectElement('.greeting').toHaveText('Waiting for server response!')
     );
+
+    html.perform(
+        server.respond
+    );
+
+    html.verify(
+        expectElement('.greeting').toHaveText('Hello from server!')
+    );
+
 });
 ```
 
@@ -76,24 +78,37 @@ Reset all created fakes.
 
 ### Example:
 ```typescript
+   const testRunner = require('angular-test-runner');
+
+   angular.module('async-server-app', [])
+    .component('greeting', {
+        template: '<div class="greeting">{{ $ctrl.message }}</div>',
+        controller: function ($http) {
+            this.message = 'Waiting for server response!';
+            $http.get('/greeting')
+                .then(res => this.message = 'Hello from server!');
+        }
+    });
+
    it('resolves request after respond()', function () {
 
-      server = app.server({respondImmediately: false});
-      var html = app.runHtml('<greeting/>');
+    const app = testRunner.app(['async-server-app']);
+    server = app.server({respondImmediately: false});
+    var html = app.runHtml('<greeting/>');
 
-      html.verify(
-        expectElement('.greeting').toHaveText('Waiting for server response!')
-      );
+    html.verify(
+      expectElement('.greeting').toHaveText('Waiting for server response!')
+    );
 
-      html.perform(
-        server.respond
-      );
+    html.perform(
+      server.respond
+    );
 
-      html.verify(
-        expectElement('.greeting').toHaveText('Hello from server!')
-      );
+    html.verify(
+      expectElement('.greeting').toHaveText('Hello from server!')
+    );
 
-    });
+  });
 ```
 [Example](https://github.com/Pragmatists/angular-test-runner/blob/master/test/http-server-test.js#L73).
 
