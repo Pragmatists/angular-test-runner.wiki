@@ -9,7 +9,7 @@ In contrast to `stubbing` http requests using [$httpBackend](https://docs.angula
 
 *autoRespond*: boolean - `true` - respond immadietally, `false` - respond after; default : `true` 
 
-*respondAfter*: number - response will return after x miliseconds, it demands disabled autoRespond; default : `10`
+*respondAfter*: number - response will be returned after x miliseconds, it demands disabled `autoRespond`; default : `10`
 
 ```typescript
 let testRunner = require('angular-test-runner');
