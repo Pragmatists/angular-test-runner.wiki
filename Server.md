@@ -5,7 +5,7 @@ In contrast to `stubbing` http requests using [$httpBackend](https://docs.angula
 ### test.http([config])
 
 #### Config:
-`respondImmediately: boolean` - `false` enables [async mode](https://github.com/Pragmatists/angular-test-runner/wiki/Server#aysncMode); default : `true`
+`respondImmediately: boolean` - `false` enables [async mode](https://github.com/Pragmatists/angular-test-runner/wiki/Server#aysnc-mode); default : `true`
 
 `autoRespond: boolean` - `true` - respond immadietally, `false` - respond after; default : `true` 
 
@@ -71,8 +71,34 @@ server.post('users/1', req => req.sendJson({id : 1, name : 'John'}));
 server.delete('users/1', req => req.sendJson({id : 1, name : 'John'}));
 ```
 
+# Async mode
+`server` object allows to turn on async mode where waiting requests are resolving only in case of performing `server.respond` action.
 
-## IHttpHandler
+### Example:
+```typescript
+   it('resolves request after respond()', function () {
+
+      // given:
+      server = app.server({respondImmediately: false});
+      var html = app.runHtml('<greeting/>');
+
+      html.verify(
+        expectElement('.greeting').toHaveText('Waiting for server response!')
+      );
+
+      html.perform(
+        server.respond
+      );
+
+      html.verify(
+        expectElement('.greeting').toHaveText('Hello from server!')
+      );
+
+    });
+```
+Real [example](https://github.com/Pragmatists/angular-test-runner/blob/master/test/http-server-test.js#L73).
+
+# IHttpHandler
 Object which allows developer to getting data from request and returning specific response to http request.
 
 ### Methods
