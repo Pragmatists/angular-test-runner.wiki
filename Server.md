@@ -43,30 +43,28 @@ angular.module('async-server-app', [])
     .component('greeting', {
         template: '<div class="greeting">{{ $ctrl.message }}</div>',
         controller: function ($http) {
-            this.message = 'Waiting for server response!';
+            this.message = 'initial';
             $http.get('/greeting')
-                .then(res => this.message = 'Hello from server!');
+                .then(res => this.message = res.data.message);
         }
     });
 
-it('resolves request after respond()', function () {
+it('responds with specific code', function () {
 
+    // given:
+    const server = testRunner.http();
     const app = testRunner.app(['async-server-app']);
-    const server = testRunner.server({respondImmediately: false});
-    const html = app.runHtml('<greeting/>');
+    server.get('/greeting', function (res) {
+      res.sendStatus(418);
+    });
 
+    // when:
+    var html = app.runHtml('<greeting/>');
+
+    // then:
     html.verify(
-        expectElement('.greeting').toHaveText('Waiting for server response!')
+        expectElement('.greeting').toHaveText('418')
     );
-
-    html.perform(
-        server.respond
-    );
-
-    html.verify(
-        expectElement('.greeting').toHaveText('Hello from server!')
-    );
-
 });
 ```
 
