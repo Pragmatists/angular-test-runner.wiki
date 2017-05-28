@@ -1,0 +1,67 @@
+In contrast to `stubbing` http requests using [$httpBackend](https://docs.angularjs.org/api/ngMock/service/$httpBackend) `angular-test-runner` allows to `fake` http request to server. It uses [Sinon JS](http://sinonjs.org/) internally. Thanks to that we can test real http comunication inside our tests wthout flushing anything since we have our local fake server.
+
+## Initialization
+
+### test.http([[config](http://sinonjs.org/releases/v1.17.7/fake-xhr-and-server/#fake-server)])
+
+```typescript
+var test = require('angular-test-runner');
+
+const server = test.http();
+```
+
+# Methods
+
+## get(url, handler)
+
+### Parameters
+| Argument      | Type               | Description  |
+| ------------- |:------------------:|:------------------------------------------------------------:|
+| url      | string, RegExp          | url or regexp to match http requests                      |
+| handler  | function([IHttpHandler](https://github.com/Pragmatists/angular-test-runner/wiki/server/_edit#ihttphandler))  |   function which will be call after matching http request |
+
+### Example
+```typescript
+server.get('users/1', req => req.sendStatus(200));
+// or
+server.get('users/1', req => req.sendJson({id : 1, name : 'John'}));
+```
+
+## IHttpHandler
+Object which allows developer to getting data from request and returning specific response to http request.
+
+### Methods
+
+
+#### sendJson(response)
+Server will response with `response` object.
+
+[Example](https://github.com/Pragmatists/angular-test-runner/blob/master/test/http-server-test.js#L53)
+
+#### sendStatus(statusNumber)
+Server will response with `statusNumber` http status.
+
+[Example](https://github.com/Pragmatists/angular-test-runner/blob/master/test/http-server-test.js#L92)
+
+
+#### body()
+Get request body as JSON.
+
+[Example](https://github.com/Pragmatists/angular-test-runner/blob/master/test/http-server-test.js#L110)
+
+#### header(headerName)
+Get request header with `headerName`.
+
+[Example](https://github.com/Pragmatists/angular-test-runner/blob/master/test/http-server-test.js#L146)
+
+#### query()
+Get path params as a JSON object.
+
+[Example](https://github.com/Pragmatists/angular-test-runner/blob/master/test/http-server-test.js#L128)
+
+  
+
+
+  
+
+
