@@ -24,22 +24,10 @@ afterEach(function () {
 });
 ```
 
-# Methods
+# Creating fake
 
-## get(url, handler)
-
-### Parameters
-| Argument      | Type               | Description  |
-| ------------- |:------------------:|:------------------------------------------------------------:|
-| url      | string, RegExp          | url or regexp to match http requests                      |
-| handler  | function([IHttpHandler](https://github.com/Pragmatists/angular-test-runner/wiki/Server#ihttphandler))  |   function which will be call after matching http request |
-
-### Example
-```typescript
-server.get('users/1', req => req.sendJson({id : 1, name : 'John'}));
-```
-
-## put(url, handler)
+### methodName(url, handler)
+Creates fake server function for url. Possible method names : `get`, `put`, `post`, `delete`
 
 ### Parameters
 | Argument      | Type               | Description  |
@@ -49,34 +37,35 @@ server.get('users/1', req => req.sendJson({id : 1, name : 'John'}));
 
 ### Example
 ```typescript
-server.put('users/1', req => req.sendJson({id : 1, name : 'John'}));
+angular.module('async-server-app', [])
+    .component('greeting', {
+        template: '<div class="greeting">{{ $ctrl.message }}</div>',
+        controller: function ($http) {
+            this.message = 'initial';
+            $http.get('/greeting')
+                .then(res => this.message = res.data.message);
+        }
+    });
+
+it('responds with specific code', function () {
+
+    // given:
+    const server = testRunner.http();
+    const app = testRunner.app(['async-server-app']);
+    server.get('/greeting', function (res) {
+      res.sendStatus(418);
+    });
+
+    // when:
+    var html = app.runHtml('<greeting/>');
+
+    // then:
+    html.verify(
+        expectElement('.greeting').toHaveText('418')
+    );
+});
 ```
 
-## post(url, handler)
-
-### Parameters
-| Argument      | Type               | Description  |
-| ------------- |:------------------:|:------------------------------------------------------------:|
-| url      | string, RegExp          | url or regexp to match http requests                      |
-| handler  | function([IHttpHandler](https://github.com/Pragmatists/angular-test-runner/wiki/Server#ihttphandler))  |   function which will be call after matching http request |
-
-### Example
-```typescript
-server.post('users/1', req => req.sendJson({id : 1, name : 'John'}));
-```
-
-## delete(url, handler)
-
-### Parameters
-| Argument      | Type               | Description  |
-| ------------- |:------------------:|:------------------------------------------------------------:|
-| url      | string, RegExp          | url or regexp to match http requests                      |
-| handler  | function([IHttpHandler](https://github.com/Pragmatists/angular-test-runner/wiki/Server#ihttphandler))  |   function which will be call after matching http request |
-
-### Example
-```typescript
-server.delete('users/1', req => req.sendJson({id : 1, name : 'John'}));
-```
 ## stop()
 Reset all created fakes.
 
