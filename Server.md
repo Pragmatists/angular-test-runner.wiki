@@ -78,7 +78,6 @@ server.delete('users/1', req => req.sendJson({id : 1, name : 'John'}));
 ```typescript
    it('resolves request after respond()', function () {
 
-      // given:
       server = app.server({respondImmediately: false});
       var html = app.runHtml('<greeting/>');
 
@@ -96,7 +95,7 @@ server.delete('users/1', req => req.sendJson({id : 1, name : 'John'}));
 
     });
 ```
-Real [example](https://github.com/Pragmatists/angular-test-runner/blob/master/test/http-server-test.js#L73).
+[Example](https://github.com/Pragmatists/angular-test-runner/blob/master/test/http-server-test.js#L73).
 
 # IHttpHandler
 Object which allows developer to getting data from request and returning specific response to http request.
