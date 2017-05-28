@@ -93,6 +93,7 @@ angular.module('async-server-app', [])
 it('resolves request after respond()', function () {
 
     const app = testRunner.app(['async-server-app']);
+    server.get('/greeting', req => req.sendStatus(200));
     server = app.server({respondImmediately: false});
     var html = app.runHtml('<greeting/>');
 
