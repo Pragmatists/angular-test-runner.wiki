@@ -37,6 +37,8 @@ Creates fake server function for url. Possible method names : `get`, `put`, `pos
 
 ### Example
 ```typescript
+const testRunner = require('angular-test-runner');
+
 angular.module('async-server-app', [])
     .component('greeting', {
         template: '<div class="greeting">{{ $ctrl.message }}</div>',
