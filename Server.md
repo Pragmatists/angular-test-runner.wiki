@@ -5,11 +5,11 @@ In contrast to `stubbing` http requests using [$httpBackend](https://docs.angula
 ### test.http([config])
 
 #### Config:
-`respondImmediately: boolean` - `false` enables [async mode](https://github.com/Pragmatists/angular-test-runner/wiki/Server#aysnc-mode); default : `true`
+*respondImmediately*: boolean - `false` enables [async mode](https://github.com/Pragmatists/angular-test-runner/wiki/Server#aysnc-mode); default : `true`
 
-`autoRespond: boolean` - `true` - respond immadietally, `false` - respond after; default : `true` 
+*autoRespond*: boolean - `true` - respond immadietally, `false` - respond after; default : `true` 
 
-`respondAfter: number` - response will return after x miliseconds, it demands disabled autoRespond; default : `10`
+*respondAfter*: number - response will return after x miliseconds, it demands disabled autoRespond; default : `10`
 
 ```typescript
 var test = require('angular-test-runner');
