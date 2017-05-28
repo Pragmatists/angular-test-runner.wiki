@@ -18,7 +18,7 @@ const server = test.http();
 | Argument      | Type               | Description  |
 | ------------- |:------------------:|:------------------------------------------------------------:|
 | url      | string, RegExp          | url or regexp to match http requests                      |
-| handler  | function([IHttpHandler](https://github.com/Pragmatists/angular-test-runner/wiki/server/_edit#ihttphandler))  |   function which will be call after matching http request |
+| handler  | function([IHttpHandler](https://github.com/Pragmatists/angular-test-runner/wiki/Server#ihttphandler))  |   function which will be call after matching http request |
 
 ### Example
 ```typescript
@@ -31,7 +31,7 @@ server.get('users/1', req => req.sendJson({id : 1, name : 'John'}));
 | Argument      | Type               | Description  |
 | ------------- |:------------------:|:------------------------------------------------------------:|
 | url      | string, RegExp          | url or regexp to match http requests                      |
-| handler  | function([IHttpHandler](https://github.com/Pragmatists/angular-test-runner/wiki/server/_edit#ihttphandler))  |   function which will be call after matching http request |
+| handler  | function([IHttpHandler](https://github.com/Pragmatists/angular-test-runner/wiki/Server#ihttphandler))  |   function which will be call after matching http request |
 
 ### Example
 ```typescript
@@ -44,7 +44,7 @@ server.put('users/1', req => req.sendJson({id : 1, name : 'John'}));
 | Argument      | Type               | Description  |
 | ------------- |:------------------:|:------------------------------------------------------------:|
 | url      | string, RegExp          | url or regexp to match http requests                      |
-| handler  | function([IHttpHandler](https://github.com/Pragmatists/angular-test-runner/wiki/server/_edit#ihttphandler))  |   function which will be call after matching http request |
+| handler  | function([IHttpHandler](https://github.com/Pragmatists/angular-test-runner/wiki/Server#ihttphandler))  |   function which will be call after matching http request |
 
 ### Example
 ```typescript
@@ -57,7 +57,7 @@ server.post('users/1', req => req.sendJson({id : 1, name : 'John'}));
 | Argument      | Type               | Description  |
 | ------------- |:------------------:|:------------------------------------------------------------:|
 | url      | string, RegExp          | url or regexp to match http requests                      |
-| handler  | function([IHttpHandler](https://github.com/Pragmatists/angular-test-runner/wiki/server/_edit#ihttphandler))  |   function which will be call after matching http request |
+| handler  | function([IHttpHandler](https://github.com/Pragmatists/angular-test-runner/wiki/Server#ihttphandler))  |   function which will be call after matching http request |
 
 ### Example
 ```typescript
