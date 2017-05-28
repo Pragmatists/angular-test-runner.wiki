@@ -54,8 +54,10 @@ it('responds with specific code', function () {
     // given:
     const server = testRunner.http();
     const app = testRunner.app(['async-server-app']);
-    server.get('/greeting', function (res) {
-      res.sendStatus(418);
+    server.get('/greeting', req => {
+        req.sendJson({
+            message: 'Hello from server!'
+        });
     });
 
     // when:
@@ -63,7 +65,7 @@ it('responds with specific code', function () {
 
     // then:
     html.verify(
-        expectElement('.greeting').toHaveText('418')
+        expectElement('.greeting').toHaveText('Hello from server!')
     );
 });
 ```
@@ -91,8 +93,9 @@ angular.module('async-server-app', [])
 it('resolves request after respond()', function () {
 
     const app = testRunner.app(['async-server-app']);
-    server.get('/greeting', req => req.sendStatus(200));
     server = app.server({respondImmediately: false});
+    server.get('/greeting', req => req.sendStatus(200));
+
     var html = app.runHtml('<greeting/>');
 
     html.verify(
