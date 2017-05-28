@@ -12,9 +12,16 @@ In contrast to `stubbing` http requests using [$httpBackend](https://docs.angula
 *respondAfter*: number - response will return after x miliseconds, it demands disabled autoRespond; default : `10`
 
 ```typescript
-var test = require('angular-test-runner');
+let testRunner = require('angular-test-runner');
+let server;
 
-const server = test.http();
+beforeEach(function () {
+    server = testRunner.http({respondImmediately: false});
+});
+
+afterEach(function () {
+    server.stop();
+});
 ```
 
 # Methods
@@ -70,6 +77,8 @@ server.post('users/1', req => req.sendJson({id : 1, name : 'John'}));
 ```typescript
 server.delete('users/1', req => req.sendJson({id : 1, name : 'John'}));
 ```
+## stop()
+Reset all created fakes.
 
 # Async mode
 `server` object allows to turn on async mode where waiting requests are resolving only in case of performing `server.respond` action.
