@@ -124,7 +124,7 @@ it('resolves request after respond()', function () {
 [Example](https://github.com/Pragmatists/angular-test-runner/blob/master/test/http-server-test.js#L73).
 
 # IHttpHandler
-Object which allows developer to getting data from request and returning specific response to http request.
+Object which allows getting data from request and returning specific response to http request.
 
 ### Methods
 
