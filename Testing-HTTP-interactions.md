@@ -1,5 +1,5 @@
 In contrast to *stubbing* HTTP requests using [$httpBackend](https://docs.angularjs.org/api/ngMock/service/$httpBackend), `angular-test-runner` allows to *fake* http request to server.
-To know difference between *stubs*, *fakes* and *mocks* visit [Test Doubles – Fakes, Mocks and Stubs](http://pragmatists.pl/blog/2017/03/test-doubles-fakes-mocks-or-stubs/) or [Mocks Aren't Stubs](https://martinfowler.com/articles/mocksArentStubs.html).
+To know difference between *stubs*, *fakes* and *mocks* visit [Test Doubles – Fakes, Mocks and Stubs](https://blog.pragmatists.com/test-doubles-fakes-mocks-and-stubs-1a7491dfa3da) or [Mocks Aren't Stubs](https://martinfowler.com/articles/mocksArentStubs.html).
 
 `angular-test-runner` uses [Sinon JS](http://sinonjs.org/), which fakes `XMLHttpRequest` under the hood. This guarantees, that any HTTP request can be faked. Even non-angular requests, like 3rd-party JQuery plugins, can be easily intercepted.
 
