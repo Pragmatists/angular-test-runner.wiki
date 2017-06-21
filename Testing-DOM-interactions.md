@@ -1,4 +1,4 @@
-## click[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/in)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/after)(timeout)]
+## click[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#incssselector)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#aftertimeout)(timeout)]
 
 Click html element.
 
@@ -54,7 +54,7 @@ it('async click test with wait', done => {
 });
 ```
 
-## type(text)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/in)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/after)(timeout)]
+## type(text)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#incssselector)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#aftertimeout)(timeout)]
 
 Type some text into input field.
 
@@ -77,7 +77,7 @@ it('type test', () => {
     )
 });
 ```
-## keypress(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/in)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/after)(timeout)]
+## keypress(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#incssselector)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#aftertimeout)(timeout)]
 
 Press key.
 
@@ -100,7 +100,7 @@ it('keypress test', () => {
     )
 });
 ```
-## keyup(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/in)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/after)(timeout)]
+## keyup(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#incssselector)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#aftertimeout)(timeout)]
 
 Press key.
 
@@ -123,7 +123,7 @@ it('keyup test', () => {
     )
 });
 ```
-## keydown(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/in)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/after)(timeout)]
+## keydown(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#incssselector)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#aftertimeout)(timeout)]
 
 Press key.
 
@@ -146,7 +146,7 @@ it('keydown test', () => {
     )
 });
 ```
-## mouseover(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/in)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/after)(timeout)]
+## mouseover(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#incssselector)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#aftertimeout)(timeout)]
 
 Put mouse over element.
 
@@ -176,7 +176,7 @@ In case of css selector belongs to
 
 `mouseover` method will throw Error
 
-## mouseleave(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/in)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/after)(timeout)]
+## mouseleave(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#incssselector)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#aftertimeout)(timeout)]
 
 Leave mouse from element.
 
@@ -206,7 +206,7 @@ In case of css selector belongs to
 
 `mouseleave` method will throw Error
 
-## navigateTo(url)[.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Operators/after)(timeout)]
+## navigateTo(url)[.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#aftertimeout)(timeout)]
 
 Navigate to url.
 
@@ -332,3 +332,14 @@ it('publishEvent test', () => {
     expect(dataFromEvent).toEqual('Event data!');
 });
 ```
+
+
+# Operators
+
+## in(cssSelector)
+
+Select element to perform action on.
+
+## after(timeout)
+
+Perform action after delay.
