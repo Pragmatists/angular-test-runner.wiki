@@ -146,7 +146,7 @@ it('keydown test', () => {
     )
 });
 ```
-## mouseover(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#incssselector)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#aftertimeout)(timeout)]
+## mouseover[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#incssselector)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#aftertimeout)(timeout)]
 
 Put mouse over element.
 
@@ -161,7 +161,7 @@ it('mouseover test', () => {
     var html = app.runHtml('<div class="my-element"></div>');
     
     html.perform(
-        mouseover(13).in('.my-element')
+        mouseover.in('.my-element')
     );
     
     html.verify(
@@ -176,7 +176,7 @@ In case of css selector belongs to
 
 `mouseover` method will throw Error
 
-## mouseleave(key)[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#incssselector)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#aftertimeout)(timeout)]
+## mouseleave[.[in](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#incssselector)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#aftertimeout)(timeout)]
 
 Leave mouse from element.
 
@@ -191,7 +191,7 @@ it('mouseleave test', () => {
     var html = app.runHtml('<div class="my-element"></div>');
     
     html.perform(
-        mouseleave(13).in('.my-element')
+        mouseleave.in('.my-element')
     );
     
     html.verify(
