@@ -206,6 +206,36 @@ In case of css selector belongs to
 
 `mouseleave` method will throw Error
 
+## blur[.[from](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#fromcssselector)(cssSelector)][.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#aftertimeout)(timeout)]
+
+Fires blur event for an element.
+
+```typescript
+var blur = testRunner.actions.blur;
+```
+
+### Example
+
+```typescript
+it('blur test', () => {
+    var html = app.runHtml('<input class="my-element">');
+
+    html.perform(
+        blur.from('.my-element')
+    );
+
+    html.verify(
+        // assertions
+    )
+});
+```
+### Throws
+In case of css selector belongs to
+* multiple elements
+* no element
+
+`blur` method will throw Error
+
 ## navigateTo(url)[.[after](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-DOM-interactions#aftertimeout)(timeout)]
 
 Navigate to url.
@@ -337,6 +367,10 @@ it('publishEvent test', () => {
 # Operators
 
 ## in(cssSelector)
+
+Select element to perform action on.
+
+## from(cssSelector)
 
 Select element to perform action on.
 
